@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="branding/banner.svg" alt="Indonux" width="520">
+  <img src="branding/banner.png" alt="Indonux" width="520">
 </p>
 
 # Indonux OS
