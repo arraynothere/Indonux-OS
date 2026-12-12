@@ -1,4 +1,4 @@
-<svg xmlns="http://w3.org" width="520" <p align="center">
+<p align="center">
   <img src="branding/banner.svg" alt="Indonux" width="520">
 </p>
 
