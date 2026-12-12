@@ -1,0 +1,8 @@
+
+Indonux live session  |  user: indonux (no password)  |  sudo enabled
+
+  indonux-install   install Indonux to disk
+  indonux-hub       system status and control
+  indonux-harden    security audit
+  indonux-mode      dev | pentest | privacy
+

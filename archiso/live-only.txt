@@ -1,0 +1,5 @@
+# Packages that are needed only on the live ISO.
+# build.sh removes them from the package list installed on disk.
+mkinitcpio-archiso
+syslinux
+archinstall

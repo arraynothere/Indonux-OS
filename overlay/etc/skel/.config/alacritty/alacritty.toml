@@ -1,0 +1,40 @@
+# Indonux terminal theme: red on near-black
+[window]
+opacity = 0.96
+padding = { x = 8, y = 6 }
+
+[font]
+normal = { family = "JetBrainsMono Nerd Font", style = "Regular" }
+size = 11.0
+
+[colors.primary]
+background = "#0b0203"
+foreground = "#e6dcdc"
+
+[colors.cursor]
+text = "#0b0203"
+cursor = "#ff2a3d"
+
+[colors.selection]
+text = "#ffffff"
+background = "#7a0f1a"
+
+[colors.normal]
+black = "#1a0a0c"
+red = "#e01e37"
+green = "#5fa36a"
+yellow = "#d9a441"
+blue = "#5b7fb8"
+magenta = "#b0507a"
+cyan = "#4aa3a3"
+white = "#d8cccc"
+
+[colors.bright]
+black = "#4a2a2e"
+red = "#ff3b52"
+green = "#7fc98a"
+yellow = "#f0c060"
+blue = "#7fa0da"
+magenta = "#d070a0"
+cyan = "#6fc4c4"
+white = "#ffffff"

@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# indonux-banner: print the Indonux ASCII banner.
+# Usage: indonux-banner [--plain] [--emblem]
+set -euo pipefail
+
+DIR=/usr/share/indonux/ascii
+file=banner.ansi
+
+for arg in "$@"; do
+  case "${arg}" in
+    --plain)  file="${file/.ansi/.txt}" ;;
+    --emblem) file="${file/banner/emblem}" ;;
+    -h|--help) echo "usage: indonux-banner [--plain] [--emblem]"; exit 0 ;;
+    *) echo "unknown option: ${arg}" >&2; exit 1 ;;
+  esac
+done
+
+cat "${DIR}/${file}"

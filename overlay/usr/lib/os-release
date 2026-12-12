@@ -1,0 +1,11 @@
+NAME="Indonux"
+PRETTY_NAME="Indonux OS"
+ID=indonux
+ID_LIKE=arch
+BUILD_ID=rolling
+ANSI_COLOR="38;5;196"
+HOME_URL="https://github.com/arraynothere/Indonux-OS"
+DOCUMENTATION_URL="https://github.com/arraynothere/Indonux-OS/tree/main/docs"
+SUPPORT_URL="https://github.com/arraynothere/Indonux-OS/issues"
+BUG_REPORT_URL="https://github.com/arraynothere/Indonux-OS/issues"
+LOGO=indonux

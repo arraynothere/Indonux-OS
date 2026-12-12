@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# indonux-wallpaper: set the XFCE desktop wallpaper on all monitors and workspaces.
+# Usage: indonux-wallpaper <image> | --list | --default
+set -euo pipefail
+
+DIR=/usr/share/backgrounds/indonux
+DEFAULT="${DIR}/indonux-default-1920x1080.png"
+
+case "${1:-}" in
+  ""|-h|--help)
+    echo "usage: indonux-wallpaper <image> | --list | --default"
+    exit 0
+    ;;
+  --list)
+    ls -1 "${DIR}"
+    exit 0
+    ;;
+  --default) img="${DEFAULT}" ;;
+  *)         img="$(realpath "$1")" ;;
+esac
+
+[[ -f "${img}" ]] || { echo "file not found: ${img}" >&2; exit 1; }
+command -v xfconf-query >/dev/null || { echo "xfconf-query not found (XFCE is required)" >&2; exit 1; }
+
+mapfile -t props < <(xfconf-query -c xfce4-desktop -l 2>/dev/null | grep '/last-image$' || true)
+if [[ ${#props[@]} -eq 0 ]]; then
+  props=(/backdrop/screen0/monitor0/workspace0/last-image)
+fi
+
+for p in "${props[@]}"; do
+  xfconf-query -c xfce4-desktop -p "${p}" -n -t string -s "${img}" 2>/dev/null \
+    || xfconf-query -c xfce4-desktop -p "${p}" -s "${img}"
+done
+echo "Wallpaper set: ${img}"

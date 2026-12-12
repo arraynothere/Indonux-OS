@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Wallpapers
+Comment=Change the desktop wallpaper
+Exec=xfdesktop-settings
+Icon=indonux
+Terminal=false
+Categories=Settings;DesktopSettings;X-Indonux;

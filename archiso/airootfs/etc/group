@@ -1,0 +1,7 @@
+root:x:0:root
+wheel:x:998:indonux
+autologin:x:1001:indonux
+nopasswdlogin:x:1002:indonux
+audio:x:995:indonux
+video:x:985:indonux
+indonux:x:1000:

@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# indonux-mode: switch the system mode (dev | pentest | privacy)
+set -euo pipefail
+
+CONF_DIR=/etc/indonux
+MODE_FILE="${CONF_DIR}/mode"
+PRIVACY_CONF=/etc/NetworkManager/conf.d/90-indonux-privacy.conf
+
+mode="${1:-}"
+
+case "${mode}" in
+  ""|-h|--help)
+    echo "usage: indonux-mode <dev|pentest|privacy>"
+    echo "current mode: $(cat "${MODE_FILE}" 2>/dev/null || echo dev)"
+    exit 0
+    ;;
+  dev|pentest|privacy) ;;
+  *)
+    echo "unknown mode: ${mode}" >&2
+    exit 1
+    ;;
+esac
+
+[[ $EUID -eq 0 ]] || { echo "must run as root (use sudo)" >&2; exit 1; }
+mkdir -p "${CONF_DIR}"
+
+case "${mode}" in
+  dev)
+    systemctl enable --now docker.service 2>/dev/null || true
+    rm -f "${PRIVACY_CONF}"
+    ;;
+  pentest)
+    # Inbound traffic stays blocked by the firewall. Docker is stopped so that
+    # it cannot publish ports by accident.
+    systemctl disable --now docker.service 2>/dev/null || true
+    rm -f "${PRIVACY_CONF}"
+    echo "Pentest mode: only test systems you own or have written permission to test."
+    ;;
+  privacy)
+    install -d "$(dirname "${PRIVACY_CONF}")"
+    cat > "${PRIVACY_CONF}" <<'EOF'
+[device]
+wifi.scan-rand-mac-address=yes
+
+[connection]
+wifi.cloned-mac-address=random
+ethernet.cloned-mac-address=random
+ipv6.ip6-privacy=2
+EOF
+    systemctl reload NetworkManager 2>/dev/null || true
+    ;;
+esac
+
+echo "${mode}" > "${MODE_FILE}"
+echo "Mode is now: ${mode}"

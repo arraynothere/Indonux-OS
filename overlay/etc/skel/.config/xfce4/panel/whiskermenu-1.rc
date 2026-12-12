@@ -1,0 +1,9 @@
+favorites=xfce4-terminal.desktop,thunar.desktop,firefox.desktop,indonux-hub.desktop
+button-icon=indonux
+show-button-title=false
+show-button-icon=true
+launcher-show-name=true
+launcher-show-description=false
+hover-switch-category=true
+menu-width=640
+menu-height=520

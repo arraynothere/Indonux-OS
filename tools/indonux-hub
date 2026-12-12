@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# indonux-hub: control center for Indonux
+set -euo pipefail
+
+version() { cat /usr/share/indonux/version 2>/dev/null || echo unknown; }
+
+usage() {
+  cat <<EOF
+Indonux Hub $(version)
+
+Usage: indonux-hub <command>
+
+  status      system and security summary
+  harden      run the hardening audit (indonux-harden)
+  mode        switch system mode (indonux-mode)
+  update      update the system with a snapshot (indonux-update)
+  wallpaper   set the desktop wallpaper (indonux-wallpaper)
+  banner      print the Indonux banner
+  version     print the version
+EOF
+}
+
+status() {
+  echo "== Indonux Status =="
+  # shellcheck disable=SC1091
+  . /etc/os-release
+  echo "OS        : ${PRETTY_NAME:-Indonux}"
+  echo "Version   : $(version)"
+  echo "Kernel    : $(uname -r)"
+  echo "Uptime    : $(uptime -p)"
+  echo "Firewall  : $(systemctl is-active nftables 2>/dev/null || echo inactive)"
+  echo "AppArmor  : $(systemctl is-active apparmor 2>/dev/null || echo inactive)"
+  echo "Mode      : $(cat /etc/indonux/mode 2>/dev/null || echo dev)"
+}
+
+case "${1:-}" in
+  status)    status ;;
+  harden)    shift; exec indonux-harden "$@" ;;
+  mode)      shift; exec indonux-mode "$@" ;;
+  update)    shift; exec indonux-update "$@" ;;
+  wallpaper) shift; exec indonux-wallpaper "$@" ;;
+  banner)    shift; exec indonux-banner "$@" ;;
+  version)   version ;;
+  ""|-h|--help|help) usage ;;
+  *) echo "unknown command: $1" >&2; usage; exit 1 ;;
+esac

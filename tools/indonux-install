@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# indonux-install: install Indonux to disk.
+# Runs archinstall for partitioning and the base system, then applies the
+# Indonux layer (branding, hardening, desktop defaults, extra packages).
+set -euo pipefail
+
+TARGET=/mnt/archinstall
+
+[[ $EUID -eq 0 ]] || { echo "must run as root (use sudo)" >&2; exit 1; }
+command -v archinstall >/dev/null || { echo "archinstall not found" >&2; exit 1; }
+
+cat <<'EOF'
+Indonux Installer
+-----------------
+Recommended choices in archinstall:
+  - Filesystem : btrfs with the default subvolume layout (enables update snapshots)
+  - Encryption : LUKS2 full-disk encryption
+  - Kernel     : linux-hardened (keep linux-lts as a fallback)
+  - Bootloader : GRUB (UEFI or BIOS) or systemd-boot (UEFI)
+  - Profile    : Minimal (Indonux installs its own desktop afterwards)
+  - Network    : NetworkManager
+
+Do not reboot when archinstall finishes: Indonux still has to be applied.
+EOF
+echo
+read -r -p "Continue to archinstall? [y/N] " ans
+[[ "${ans}" =~ ^[Yy]$ ]] || exit 0
+
+archinstall || { echo "archinstall did not complete successfully" >&2; exit 1; }
+
+if mountpoint -q "${TARGET}"; then
+  indonux-overlay --target "${TARGET}"
+  echo
+  echo "Indonux is installed. You can reboot now."
+else
+  cat <<EOF
+archinstall finished, but ${TARGET} is no longer mounted.
+Mount the new system there and run:
+  sudo indonux-overlay --target ${TARGET}
+EOF
+  exit 1
+fi

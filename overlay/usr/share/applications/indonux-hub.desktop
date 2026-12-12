@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Indonux Hub
+Comment=System status and control
+Exec=sh -c "indonux-hub status; echo; echo Press Enter to close; read _"
+Icon=indonux
+Terminal=true
+Categories=System;X-Indonux;

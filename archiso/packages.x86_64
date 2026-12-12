@@ -1,0 +1,86 @@
+# --- Base ---
+base
+linux-hardened
+linux-lts
+linux-firmware
+sof-firmware
+intel-ucode
+amd-ucode
+mkinitcpio
+mkinitcpio-archiso
+
+# --- Boot ---
+syslinux
+grub
+efibootmgr
+efitools
+
+# --- Filesystems ---
+btrfs-progs
+e2fsprogs
+dosfstools
+ntfs-3g
+exfatprogs
+xfsprogs
+cryptsetup
+lvm2
+mdadm
+snapper
+
+# --- Network ---
+networkmanager
+openssh
+nftables
+wget
+curl
+bind
+wireguard-tools
+openvpn
+
+# --- Security ---
+apparmor
+audit
+sbctl
+tpm2-tools
+openssl
+gnupg
+arch-audit
+lynis
+rkhunter
+
+# --- Install ---
+archinstall
+arch-install-scripts
+parted
+gptfdisk
+rsync
+
+# --- CLI utilities ---
+sudo
+polkit
+zsh
+zsh-completions
+zsh-autosuggestions
+zsh-syntax-highlighting
+bash-completion
+git
+vim
+neovim
+nano
+tmux
+htop
+btop
+fastfetch
+ripgrep
+fd
+fzf
+bat
+eza
+jq
+unzip
+zip
+p7zip
+man-db
+man-pages
+reflector
+pacman-contrib

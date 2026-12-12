@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=System Update
+Comment=Update all packages with a snapshot first
+Exec=sh -c "sudo indonux-update; echo; echo Press Enter to close; read _"
+Icon=indonux
+Terminal=true
+Categories=System;X-Indonux;

@@ -1,0 +1,7 @@
+/* Indonux accent: replace the default blue of Arc-Dark with Indonux red. */
+@define-color theme_selected_bg_color #c4122f;
+@define-color theme_selected_fg_color #ffffff;
+@define-color accent_color #e01e37;
+@define-color accent_bg_color #c4122f;
+@define-color link_color #ff5a6e;
+@define-color theme_unfocused_selected_bg_color #7a0f1a;

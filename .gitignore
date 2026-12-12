@@ -1,0 +1,6 @@
+work/
+out/
+*.iso
+*.img
+*.qcow2
+.cache/

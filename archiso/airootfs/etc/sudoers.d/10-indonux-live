@@ -1,0 +1,2 @@
+# Live session only. indonux-overlay removes this file from installed systems.
+%wheel ALL=(ALL:ALL) NOPASSWD: ALL

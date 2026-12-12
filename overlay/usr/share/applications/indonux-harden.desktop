@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Security Audit
+Comment=Check the hardening state of this system
+Exec=sh -c "indonux-harden audit; echo; echo Press Enter to close; read _"
+Icon=indonux
+Terminal=true
+Categories=System;Security;X-Indonux;

@@ -1,0 +1,16 @@
+[Configuration]
+FontName=JetBrainsMono Nerd Font 11
+MiscAlwaysShowTabs=FALSE
+MiscMenubarDefault=FALSE
+MiscConfirmClose=TRUE
+ScrollingUnlimited=TRUE
+ColorForeground=#e6dcdc
+ColorBackground=#0b0203
+ColorCursor=#ff2a3d
+ColorCursorUseDefault=FALSE
+ColorSelection=#ffffff
+ColorSelectionBackground=#7a0f1a
+ColorSelectionUseDefault=FALSE
+ColorPalette=#1a0a0c;#e01e37;#5fa36a;#d9a441;#5b7fb8;#b0507a;#4aa3a3;#d8cccc;#4a2a2e;#ff3b52;#7fc98a;#f0c060;#7fa0da;#d070a0;#6fc4c4;#ffffff
+BackgroundMode=TERMINAL_BACKGROUND_TRANSPARENT
+BackgroundDarkness=0.960000

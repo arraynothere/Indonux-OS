@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# indonux-harden: audit or apply the basic security configuration.
+# Usage: indonux-harden [audit|apply]
+set -euo pipefail
+
+pass=0
+fail=0
+
+check() {
+  local desc="$1"; shift
+  if "$@" >/dev/null 2>&1; then
+    printf '  [ OK ] %s\n' "${desc}"; pass=$((pass + 1))
+  else
+    printf '  [FAIL] %s\n' "${desc}"; fail=$((fail + 1))
+  fi
+}
+
+sysctl_eq() { [[ "$(sysctl -n "$1" 2>/dev/null)" == "$2" ]]; }
+no_ssh_listener() { ! ss -ltn 2>/dev/null | grep -q ':22 '; }
+no_root_ssh() { ! grep -Eqs '^\s*PermitRootLogin\s+yes' /etc/ssh/sshd_config; }
+
+audit() {
+  echo "== Indonux Hardening Audit =="
+  check "nftables is active"          systemctl is-active --quiet nftables
+  check "AppArmor is active"          systemctl is-active --quiet apparmor
+  check "auditd is active"            systemctl is-active --quiet auditd
+  check "kernel.kptr_restrict = 2"    sysctl_eq kernel.kptr_restrict 2
+  check "kernel.dmesg_restrict = 1"   sysctl_eq kernel.dmesg_restrict 1
+  check "ptrace_scope = 2"            sysctl_eq kernel.yama.ptrace_scope 2
+  check "unprivileged BPF disabled"   sysctl_eq kernel.unprivileged_bpf_disabled 1
+  check "tcp_syncookies = 1"          sysctl_eq net.ipv4.tcp_syncookies 1
+  check "no SSH listener"             no_ssh_listener
+  check "SSH root login disabled"     no_root_ssh
+  echo
+  echo "Result: ${pass} passed, ${fail} failed"
+  [[ ${fail} -eq 0 ]]
+}
+
+apply() {
+  [[ $EUID -eq 0 ]] || { echo "must run as root" >&2; exit 1; }
+  echo "Applying sysctl settings..."
+  sysctl --system >/dev/null
+  systemctl enable --now nftables apparmor auditd
+  echo "Done. Run 'indonux-harden audit' to verify."
+}
+
+case "${1:-audit}" in
+  audit) audit ;;
+  apply) apply ;;
+  *) echo "usage: indonux-harden [audit|apply]" >&2; exit 1 ;;
+esac

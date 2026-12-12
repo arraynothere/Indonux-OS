@@ -1,0 +1,101 @@
+#!/usr/bin/env bash
+# indonux-overlay: apply the Indonux system layer (branding, hardening, desktop
+# defaults) to a root filesystem. Used by indonux-install after archinstall, and
+# by the pacman hook that restores os-release after a "filesystem" upgrade.
+#
+# Usage:
+#   indonux-overlay --target DIR [--no-packages]
+#   indonux-overlay --os-release-only
+set -euo pipefail
+
+OVERLAY=/usr/share/indonux/overlay
+PKGLIST=/usr/share/indonux/packages.installed
+KERNEL_PARAMS="apparmor=1 lsm=landlock,lockdown,yama,integrity,apparmor,bpf"
+SERVICES=(NetworkManager nftables apparmor auditd lightdm vboxservice)
+
+TARGET=/
+MODE=full
+PACKAGES=1
+
+die() { echo "indonux-overlay: $*" >&2; exit 1; }
+log() { echo "[indonux-overlay] $*"; }
+
+usage() {
+  sed -n '2,9p' "$0" | sed 's/^# \{0,1\}//'
+}
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --target)          TARGET="${2:-}"; shift 2 ;;
+    --os-release-only) MODE=os-release; shift ;;
+    --no-packages)     PACKAGES=0; shift ;;
+    -h|--help)         usage; exit 0 ;;
+    *)                 die "unknown argument: $1" ;;
+  esac
+done
+
+[[ $EUID -eq 0 ]] || die "must run as root"
+[[ -d "${OVERLAY}" ]] || die "overlay not found at ${OVERLAY}"
+[[ -d "${TARGET}" ]] || die "target is not a directory: ${TARGET}"
+TARGET="${TARGET%/}"
+[[ -n "${TARGET}" ]] || TARGET=""
+
+if [[ "${MODE}" == os-release ]]; then
+  install -Dm644 "${OVERLAY}/usr/lib/os-release" "${TARGET}/usr/lib/os-release"
+  exit 0
+fi
+
+log "copying the Indonux layer to ${TARGET:-/}"
+cp -a "${OVERLAY}/." "${TARGET:-/}/"
+
+# Remove live-session leftovers.
+rm -f "${TARGET}/etc/sudoers.d/10-indonux-live" \
+      "${TARGET}/etc/lightdm/lightdm.conf.d/50-indonux-live.conf"
+
+# Give existing normal users the Indonux dotfiles without overwriting their own.
+if [[ -f "${TARGET}/etc/passwd" ]]; then
+  while IFS=: read -r user _ uid gid _ home _; do
+    [[ "${uid}" -ge 1000 && "${uid}" -lt 60000 && -d "${TARGET}${home}" ]] || continue
+    log "installing dotfiles for ${user}"
+    cp -an --no-preserve=ownership "${TARGET}/etc/skel/." "${TARGET}${home}/"
+    find "${TARGET}${home}" -user 0 -exec chown -h "${uid}:${gid}" {} +
+  done < "${TARGET}/etc/passwd"
+fi
+
+# Install the extra packages (only when applying to another root).
+if [[ "${PACKAGES}" -eq 1 && -n "${TARGET}" && -f "${PKGLIST}" ]]; then
+  command -v arch-chroot >/dev/null || die "arch-chroot not found (pacman -S arch-install-scripts)"
+  mapfile -t pkgs < <(grep -Ev '^\s*(#|$)' "${PKGLIST}")
+  log "installing ${#pkgs[@]} packages in the target"
+  arch-chroot "${TARGET}" pacman -S --needed --noconfirm "${pkgs[@]}"
+fi
+
+# Enable services that exist in the target.
+for svc in "${SERVICES[@]}"; do
+  if [[ -e "${TARGET}/usr/lib/systemd/system/${svc}.service" ]]; then
+    systemctl --root="${TARGET:-/}" enable "${svc}.service" >/dev/null 2>&1 \
+      && log "enabled ${svc}" || log "could not enable ${svc}"
+  fi
+done
+
+# Kernel parameters for AppArmor (idempotent).
+if [[ -f "${TARGET}/etc/default/grub" ]]; then
+  if ! grep -q 'apparmor=1' "${TARGET}/etc/default/grub"; then
+    sed -i "s|^\(GRUB_CMDLINE_LINUX_DEFAULT=\"[^\"]*\)\"|\1 ${KERNEL_PARAMS}\"|" "${TARGET}/etc/default/grub"
+    if [[ -d "${TARGET}/boot/grub" ]] && command -v arch-chroot >/dev/null; then
+      arch-chroot "${TARGET}" grub-mkconfig -o /boot/grub/grub.cfg || log "grub-mkconfig failed; run it manually"
+    fi
+  fi
+elif compgen -G "${TARGET}/boot/loader/entries/*.conf" >/dev/null; then
+  for entry in "${TARGET}"/boot/loader/entries/*.conf; do
+    grep -q 'apparmor=1' "${entry}" || sed -i "s|^options .*|& ${KERNEL_PARAMS}|" "${entry}"
+  done
+else
+  log "no GRUB or systemd-boot configuration found: add this to your kernel command line:"
+  log "  ${KERNEL_PARAMS}"
+fi
+
+install -d "${TARGET}/etc/indonux"
+[[ -f "${TARGET}/etc/indonux/mode" ]] || echo dev > "${TARGET}/etc/indonux/mode"
+
+log "done"
