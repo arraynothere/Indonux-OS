@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.2.1-alpha] - 2026-12-13
+### Fixed
+- CI lint failures (shellcheck SC2148, SC2012, SC2015).
+- Live ISO: pacman keyring is now initialized and HTTPS mirrors are enabled, so `archinstall` can verify packages.
+- Live ISO: removed custom mkinitcpio presets; the archiso drop-in is used for both kernels like upstream.
+- GRUB menu rewritten after the upstream releng profile (font loading, splash, `%KERNEL_PARAMS%`, memtest, UEFI shell).
+- GTK theme switched to Adwaita-dark (`gnome-themes-extra`), which is available in the official repositories.
+- VirtualBox guest support no longer needs DKMS (the guest modules are in the mainline kernel).
+- CI host now installs `grub` and `syslinux`, required by the `uefi.grub` and `bios.syslinux` bootmodes.
+
+### Added
+- Memtest86+ and UEFI shell entries, time synchronization in the live session.
+- `NOTICE` file with attribution for files adapted from archiso.
+- Issue and pull request templates; releases of alpha/beta tags are marked as pre-releases.
+
 ## [0.2.0-alpha] - 2026-12-12
 ### Added
 - Branding: emblem, wordmark, ASCII banner, wallpapers, application icons, boot splash images.

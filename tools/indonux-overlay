@@ -11,7 +11,7 @@ set -euo pipefail
 OVERLAY=/usr/share/indonux/overlay
 PKGLIST=/usr/share/indonux/packages.installed
 KERNEL_PARAMS="apparmor=1 lsm=landlock,lockdown,yama,integrity,apparmor,bpf"
-SERVICES=(NetworkManager nftables apparmor auditd lightdm vboxservice)
+SERVICES=(NetworkManager nftables apparmor auditd systemd-timesyncd lightdm vboxservice vmtoolsd)
 
 TARGET=/
 MODE=full
@@ -73,8 +73,11 @@ fi
 # Enable services that exist in the target.
 for svc in "${SERVICES[@]}"; do
   if [[ -e "${TARGET}/usr/lib/systemd/system/${svc}.service" ]]; then
-    systemctl --root="${TARGET:-/}" enable "${svc}.service" >/dev/null 2>&1 \
-      && log "enabled ${svc}" || log "could not enable ${svc}"
+    if systemctl --root="${TARGET:-/}" enable "${svc}.service" >/dev/null 2>&1; then
+      log "enabled ${svc}"
+    else
+      log "could not enable ${svc}"
+    fi
   fi
 done
 

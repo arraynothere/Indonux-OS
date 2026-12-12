@@ -1,0 +1,21 @@
+Indonux OS
+Copyright (c) 2026 Array (MIT License, see LICENSE)
+
+Third-party material
+
+The following files in archiso/airootfs/ are copied from the "releng" profile of
+archiso (https://gitlab.archlinux.org/archlinux/archiso), which is licensed
+under the GNU General Public License, version 3 or later:
+
+  etc/pacman.d/hooks/uncomment-mirrors.hook
+  etc/pacman.d/hooks/zzzz99-remove-custom-hooks-from-airootfs.hook
+  etc/systemd/system/pacman-init.service
+  etc/systemd/system/etc-pacman.d-gnupg.mount
+  etc/systemd/logind.conf.d/do-not-suspend.conf
+  etc/systemd/journald.conf.d/volatile-storage.conf
+
+The GRUB and syslinux menus and the mkinitcpio drop-in follow the structure of
+the same profile.
+
+The ISO built from this repository contains many other packages, each under its
+own license. Package lists are in archiso/packages.x86_64 and profiles/.

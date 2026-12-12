@@ -20,6 +20,6 @@ file-roller
 noto-fonts
 noto-fonts-emoji
 ttf-jetbrains-mono-nerd
-arc-gtk-theme
+gnome-themes-extra
 papirus-icon-theme
 alacritty

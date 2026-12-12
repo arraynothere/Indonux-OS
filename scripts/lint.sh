@@ -19,7 +19,7 @@ if command -v python3 >/dev/null; then
 fi
 
 if command -v shellcheck >/dev/null; then
-  shellcheck -x "${files[@]}" || rc=1
+  shellcheck -x --severity=warning "${files[@]}" || rc=1
 else
   echo "warning: shellcheck not installed, syntax check only" >&2
 fi

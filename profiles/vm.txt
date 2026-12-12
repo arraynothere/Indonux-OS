@@ -1,10 +1,7 @@
 # Guest support for VirtualBox, QEMU/KVM and VMware.
-# Custom kernels (hardened, lts) need the DKMS variant of the VirtualBox modules.
-dkms
-linux-hardened-headers
-linux-lts-headers
+# The VirtualBox guest kernel modules (vboxguest, vboxsf, vboxvideo) are part
+# of the mainline Linux kernel, so only the user-space tools are needed.
 virtualbox-guest-utils
-virtualbox-guest-dkms
 qemu-guest-agent
 spice-vdagent
 open-vm-tools

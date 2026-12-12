@@ -40,7 +40,7 @@ jobs:
             PROFILES="desktop dev vm"
           fi
           docker run --rm --privileged -v "$PWD:/src" -w /src archlinux:latest bash -euxc "
-            pacman -Syu --noconfirm archiso git sudo
+            pacman -Syu --noconfirm archiso grub syslinux git sudo
             git config --global --add safe.directory /src
             chmod +x build.sh scripts/*.sh tools/indonux-*
             ./scripts/check-packages.sh '${PROFILES}'
@@ -65,3 +65,5 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           files: dist/*
+          prerelease: ${{ contains(github.ref_name, 'alpha') || contains(github.ref_name, 'beta') }}
+          generate_release_notes: true

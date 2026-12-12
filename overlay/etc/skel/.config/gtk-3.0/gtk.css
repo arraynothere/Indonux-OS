@@ -1,4 +1,4 @@
-/* Indonux accent: replace the default blue of Arc-Dark with Indonux red. */
+/* Indonux accent: replace the default blue of Adwaita with Indonux red. */
 @define-color theme_selected_bg_color #c4122f;
 @define-color theme_selected_fg_color #ffffff;
 @define-color accent_color #e01e37;

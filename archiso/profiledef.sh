@@ -14,6 +14,7 @@ buildmodes=('iso')
 bootmodes=('bios.syslinux'
            'uefi.grub')
 arch="x86_64"
+kernel_params_x86_64="apparmor=1 lsm=landlock,lockdown,yama,integrity,apparmor,bpf"
 pacman_conf="pacman.conf"
 airootfs_image_type="squashfs"
 airootfs_image_tool_options=('-comp' 'zstd' '-Xcompression-level' '15' '-b' '1M')

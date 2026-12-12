@@ -11,8 +11,10 @@ required=(
   archiso/profiledef.sh archiso/packages.x86_64 archiso/pacman.conf archiso/live-only.txt
   archiso/syslinux/syslinux.cfg archiso/syslinux/splash.png
   archiso/grub/grub.cfg archiso/grub/splash.png
-  archiso/airootfs/etc/mkinitcpio.d/linux-hardened.preset
-  archiso/airootfs/etc/mkinitcpio.d/linux-lts.preset
+  archiso/airootfs/etc/mkinitcpio.conf.d/archiso.conf
+  archiso/airootfs/etc/systemd/system/pacman-init.service
+  archiso/airootfs/etc/pacman.d/hooks/uncomment-mirrors.hook
+  NOTICE
   overlay/usr/lib/os-release overlay/etc/nftables.conf
   overlay/etc/sysctl.d/99-indonux-hardening.conf
   overlay/usr/share/backgrounds/indonux/indonux-default-1920x1080.png

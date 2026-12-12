@@ -1,3 +1,4 @@
+# shellcheck shell=sh
 # Print the Indonux banner in interactive login shells.
 # Set INDONUX_NO_BANNER=1 to disable it.
 case "$-" in

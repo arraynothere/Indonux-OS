@@ -3,7 +3,7 @@
 set -euo pipefail
 
 OUT="${1:-out}"
-iso="$(ls -t "${OUT}"/indonux*.iso 2>/dev/null | head -n1 || true)"
+iso="$(find "${OUT}" -maxdepth 1 -name 'indonux*.iso' -printf '%T@ %p\n' 2>/dev/null | sort -nr | head -n1 | cut -d' ' -f2- || true)"
 [[ -n "${iso}" ]] || { echo "no ISO found in ${OUT}" >&2; exit 1; }
 
 ovmf=/usr/share/edk2/x64/OVMF_CODE.4m.fd

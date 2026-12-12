@@ -19,7 +19,7 @@ These are estimates until the first ISO is built and measured.
 4. Display: Graphics Controller **VMSVGA**, Video Memory 128 MB.
 5. Storage: attach the Indonux ISO to the optical drive and boot.
 
-The `vm` profile installs the guest additions (`virtualbox-guest-utils` and DKMS modules) so screen resizing and the shared clipboard work.
+The `vm` profile installs the VirtualBox guest tools (`virtualbox-guest-utils`) so screen resizing and the shared clipboard work. The guest kernel modules are part of the mainline kernel, so no extra modules are needed.
 
 ## QEMU
 

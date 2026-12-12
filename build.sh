@@ -139,9 +139,24 @@ install -d "${SYSTEMD}/multi-user.target.wants"
 for svc in NetworkManager nftables apparmor auditd; do
   ln -sf "/usr/lib/systemd/system/${svc}.service" "${SYSTEMD}/multi-user.target.wants/${svc}.service"
 done
-has_profile dev && ln -sf /usr/lib/systemd/system/docker.service "${SYSTEMD}/multi-user.target.wants/docker.service"
-has_profile vm && ln -sf /usr/lib/systemd/system/vboxservice.service "${SYSTEMD}/multi-user.target.wants/vboxservice.service"
-has_profile desktop && ln -sf /usr/lib/systemd/system/lightdm.service "${SYSTEMD}/display-manager.service"
+# The live system needs an initialized pacman keyring (archinstall and pacman
+# fail signature checks without it) and a synchronized clock.
+ln -sf ../pacman-init.service "${SYSTEMD}/multi-user.target.wants/pacman-init.service"
+install -d "${SYSTEMD}/sysinit.target.wants"
+for svc in systemd-timesyncd systemd-time-wait-sync; do
+  ln -sf "/usr/lib/systemd/system/${svc}.service" "${SYSTEMD}/sysinit.target.wants/${svc}.service"
+done
+if has_profile dev; then
+  ln -sf /usr/lib/systemd/system/docker.service "${SYSTEMD}/multi-user.target.wants/docker.service"
+fi
+if has_profile vm; then
+  for svc in vboxservice vmtoolsd; do
+    ln -sf "/usr/lib/systemd/system/${svc}.service" "${SYSTEMD}/multi-user.target.wants/${svc}.service"
+  done
+fi
+if has_profile desktop; then
+  ln -sf /usr/lib/systemd/system/lightdm.service "${SYSTEMD}/display-manager.service"
+fi
 
 # --- Build -------------------------------------------------------------------------
 export SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH:-$(git -C "${ROOT}" log -1 --format=%ct 2>/dev/null || date +%s)}"

@@ -19,13 +19,24 @@ An honest checklist of what stands between this source tree and a public release
 These could not be tested without an Arch Linux build machine. Expect small fixes.
 
 - [ ] `./scripts/check-packages.sh` passes (all package names exist)
-- [ ] `mkarchiso` completes; both kernels get an `archiso` initramfs (see `archiso/airootfs/etc/mkinitcpio.d/`)
+- [ ] `mkarchiso` completes; both kernels get an `archiso` initramfs (the live profile uses the `archiso.conf` mkinitcpio drop-in, like the upstream releng profile)
 - [ ] ISO boots in QEMU with BIOS and with UEFI, and in VirtualBox (EFI on and off)
 - [ ] GRUB and syslinux menus show the splash and both kernel entries work
 - [ ] LightDM auto-logs in the live user; wallpaper, panel and theme apply
-- [ ] `virtualbox-guest-dkms` builds for both kernels during the image build
+- [ ] `vboxservice` starts in a VirtualBox guest (screen resize, clipboard)
 - [ ] `indonux-install` completes on a blank disk; the installed system boots with AppArmor active (`indonux-harden audit` passes)
 - [ ] Pentest launchers appear in the menu and start
+
+## Checked against the upstream archiso sources
+
+The live profile was compared with the official `configs/releng` profile and the `mkarchiso` script:
+
+- [x] `bios.syslinux` + `uefi.grub` are valid and compatible bootmodes
+- [x] Kernels and initramfs images are picked up by glob (`vmlinuz-*`, `initramfs-*.img`), so two kernels work without custom presets
+- [x] Placeholders `%INSTALL_DIR%`, `%ARCH%`, `%ARCHISO_UUID%`, `%KERNEL_PARAMS%` are the ones mkarchiso replaces
+- [x] Non-`.cfg` files in `grub/` (the splash image) are copied to `/boot/grub/`
+- [x] Pacman keyring initialization, HTTPS mirror hook, time sync and volatile journal are copied from releng (see `NOTICE`)
+- [x] Memtest86+ entries use the same paths as releng
 
 ## Required before a stable (1.0) release
 
