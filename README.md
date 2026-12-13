@@ -8,11 +8,7 @@ Indonux is an open source Linux distribution based on **Arch Linux**, built for 
 
 Repository: <https://github.com/arraynothere/Indonux-OS>
 
-<<<<<<< HEAD
-> **Status: `0.2.2-alpha`.** The source tree is complete, but no ISO has been published yet. See [docs/RELEASE.md](docs/RELEASE.md) for what is done and what remains before a stable release.
-=======
 > **Status: `0.2.3-alpha`.** The source tree is complete, but no ISO has been published yet. See [docs/RELEASE.md](docs/RELEASE.md) for what is done and what remains before a stable release.
->>>>>>> 62d1fea (solving mkarchiso problem)
 
 ## Highlights
 
