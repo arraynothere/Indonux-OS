@@ -12,8 +12,6 @@ Repository: <https://github.com/arraynothere/Indonux-OS>
 
 > **Btw** If you can't see the logo above, just change your GitHub theme to Dark Mode `(Profile > Appearance > Dark Mode)`, yeah I did that on purpose to make it more interesting :v
 
-> **Btw** If you can't see the logo above, just change your GitHub theme to Dark Mode `(Profile > Appearance > Dark Mode)`, yeah I did that on purpose to make it more interesting :v
-
 ## Highlights
 
 | Area | What Indonux provides |
