@@ -4,8 +4,9 @@
 # by the pacman hook that restores os-release after a "filesystem" upgrade.
 #
 # Usage:
-#   indonux-overlay --target DIR [--no-packages]
-#   indonux-overlay --os-release-only
+#   indonux-overlay --target DIR [--no-packages]   install to another root
+#   indonux-overlay --live                         apply to / while building the live image
+#   indonux-overlay --branding                     restore os-release only
 set -euo pipefail
 
 OVERLAY=/usr/share/indonux/overlay
@@ -21,13 +22,14 @@ die() { echo "indonux-overlay: $*" >&2; exit 1; }
 log() { echo "[indonux-overlay] $*"; }
 
 usage() {
-  sed -n '2,9p' "$0" | sed 's/^# \{0,1\}//'
+  sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//'
 }
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --target)          TARGET="${2:-}"; shift 2 ;;
-    --os-release-only) MODE=os-release; shift ;;
+    --live)            MODE=live; shift ;;
+    --branding|--os-release-only) MODE=os-release; shift ;;
     --no-packages)     PACKAGES=0; shift ;;
     -h|--help)         usage; exit 0 ;;
     *)                 die "unknown argument: $1" ;;
@@ -42,6 +44,14 @@ TARGET="${TARGET%/}"
 
 if [[ "${MODE}" == os-release ]]; then
   install -Dm644 "${OVERLAY}/usr/lib/os-release" "${TARGET}/usr/lib/os-release"
+  exit 0
+fi
+
+if [[ "${MODE}" == live ]]; then
+  # Called from a pacman hook while the live image is built: copy the layer over
+  # the freshly installed packages. Nothing else (services, users) is touched.
+  log "applying the Indonux layer to the live system"
+  cp -a "${OVERLAY}/." /
   exit 0
 fi
 

@@ -27,8 +27,9 @@ build.sh
  ├─ stage overlay/ + ASCII banner + tools + version
  │    ├─ generate the XFCE wallpaper settings for common monitor names
  │    └─ generate pentest menu launchers (pentest profile only)
- ├─ copy the staged layer into airootfs/ (live system)
- ├─ copy it again to /usr/share/indonux/overlay (used by the installer)
+ ├─ copy the tools and /usr/share/indonux (including the overlay copy) into airootfs/
+ │    (files owned by packages must NOT be in airootfs: mkarchiso copies it before installing packages)
+ ├─ a pacman hook applies the overlay after all packages are installed (indonux-overlay --live)
  ├─ append file permissions and enable services
  ├─ mkarchiso -> out/indonux-<date>-x86_64.iso
  └─ sha256 checksum (+ optional GPG signature)

@@ -14,6 +14,7 @@ required=(
   archiso/airootfs/etc/mkinitcpio.conf.d/archiso.conf
   archiso/airootfs/etc/systemd/system/pacman-init.service
   archiso/airootfs/etc/pacman.d/hooks/uncomment-mirrors.hook
+  archiso/airootfs/etc/pacman.d/hooks/99-indonux-apply-overlay.hook
   NOTICE
   overlay/usr/lib/os-release overlay/etc/nftables.conf
   overlay/etc/sysctl.d/99-indonux-hardening.conf
@@ -31,6 +32,12 @@ done
 
 # Files removed in 0.2.1: git does not delete them when an archive is copied over a checkout.
 [[ ! -e archiso/airootfs/etc/mkinitcpio.d ]] || { echo "STALE: delete archiso/airootfs/etc/mkinitcpio.d" >&2; rc=1; }
+
+# Package-owned files in airootfs make pacman abort ("conflicting files") because mkarchiso
+# copies airootfs before installing packages.
+for f in archiso/airootfs/usr/lib/os-release archiso/airootfs/etc/os-release archiso/airootfs/etc/nftables.conf; do
+  [[ ! -e "$f" ]] || { echo "PACKAGE-OWNED FILE IN airootfs: $f (put it in overlay/)" >&2; rc=1; }
+done
 
 for t in tools/indonux-* build.sh scripts/*.sh tests/*.sh; do
   [[ -x "$t" ]] || { echo "NOT EXECUTABLE: $t" >&2; rc=1; }

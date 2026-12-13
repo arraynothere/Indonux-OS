@@ -113,14 +113,19 @@ EOF
   done < "${ROOT}/profiles/pentest-menu.tsv"
 fi
 
-# --- Copy the layer into the live image and keep a copy for the installer ----
-cp -a "${STAGE}/." "${AIROOTFS}/"
-install -d "${AIROOTFS}/usr/share/indonux/overlay"
+# --- Place the files in the live image ---------------------------------------
+# mkarchiso copies airootfs BEFORE it installs packages, so airootfs must not
+# contain files that a package owns (for example /usr/lib/os-release or
+# /etc/nftables.conf): pacman would abort with "conflicting files".
+# Only the tools and the /usr/share/indonux data go in directly. The rest of the
+# layer is stored in /usr/share/indonux/overlay and applied after the packages
+# are installed by archiso/airootfs/etc/pacman.d/hooks/99-indonux-apply-overlay.hook.
+# The same copy is used by indonux-install for installed systems.
+install -d "${AIROOTFS}/usr/bin" "${AIROOTFS}/usr/share/indonux/overlay"
+cp -a "${STAGE}/usr/bin/." "${AIROOTFS}/usr/bin/"
+cp -a "${STAGE}/usr/share/indonux/." "${AIROOTFS}/usr/share/indonux/"
 cp -a "${STAGE}/." "${AIROOTFS}/usr/share/indonux/overlay/"
-
-# Live user home directory is the skeleton.
-install -d "${AIROOTFS}/home/indonux"
-cp -a "${STAGE}/etc/skel/." "${AIROOTFS}/home/indonux/"
+# The live user's home directory is created by mkarchiso from /etc/skel.
 
 # --- Permissions (mkarchiso does not keep file modes) -------------------------
 {
@@ -129,7 +134,6 @@ cp -a "${STAGE}/etc/skel/." "${AIROOTFS}/home/indonux/"
   for t in "${ROOT}"/tools/indonux-*; do
     echo "file_permissions+=([\"/usr/bin/$(basename "${t}")\"]=\"0:0:755\")"
   done
-  echo 'file_permissions+=(["/home/indonux/"]="1000:1000:750")'
 } >> "${PROFILE_DIR}/profiledef.sh"
 
 if has_profile pentest; then

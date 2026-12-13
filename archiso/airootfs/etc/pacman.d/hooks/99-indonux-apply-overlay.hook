@@ -1,0 +1,15 @@
+# remove from airootfs!
+# mkarchiso copies airootfs BEFORE it installs packages, so files that belong to
+# packages (os-release, nftables.conf, ...) must not be shipped in airootfs or
+# pacman reports file conflicts. The Indonux system layer therefore lives in
+# /usr/share/indonux/overlay and is applied here, after all packages are in place.
+
+[Trigger]
+Operation = Install
+Type = Package
+Target = filesystem
+
+[Action]
+Description = Applying the Indonux system layer...
+When = PostTransaction
+Exec = /usr/bin/indonux-overlay --live
