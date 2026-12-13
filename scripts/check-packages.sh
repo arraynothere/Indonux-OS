@@ -20,7 +20,8 @@ mapfile -t pkgs < <(
 
 missing=0
 for p in "${pkgs[@]}"; do
-  if ! pacman -Si "${p}" >/dev/null 2>&1; then
+  # A name can be a package or a package group (xfce4, xfce4-goodies).
+  if ! pacman -Si "${p}" >/dev/null 2>&1 && [[ -z "$(pacman -Sgq "${p}" 2>/dev/null)" ]]; then
     echo "MISSING: ${p}" >&2
     missing=$((missing + 1))
   fi

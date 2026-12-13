@@ -91,7 +91,7 @@ eza
 jq
 unzip
 zip
-p7zip
+7zip
 man-db
 man-pages
 reflector

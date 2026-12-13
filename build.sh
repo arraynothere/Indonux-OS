@@ -46,6 +46,9 @@ mkdir -p "${PROFILE_DIR}" "${STAGE}" "${OUT}"
 cp -a "${ROOT}/archiso/." "${PROFILE_DIR}/"
 rm -f "${PROFILE_DIR}/live-only.txt"
 mkdir -p "${AIROOTFS}"
+# Older versions shipped custom mkinitcpio presets; the live profile now relies on the
+# archiso drop-in only, so make sure no stale preset ends up in the image.
+rm -rf "${AIROOTFS}/etc/mkinitcpio.d"
 
 # --- Merge package lists ---------------------------------------------------
 merged="${WORK}/packages.merged"

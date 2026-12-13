@@ -1,7 +1,13 @@
 # Changelog
 
-## [0.2.1-alpha] - 2026-12-13
+## [0.2.2-alpha] - 2026-12-13
 ### Fixed
+- ISO build: `p7zip` was renamed to `7zip`; `ffuf` is not in the official repositories and was removed from the pentest profile.
+- `check-packages.sh` now accepts package groups (`xfce4`, `xfce4-goodies`).
+- Stale `archiso/airootfs/etc/mkinitcpio.d` is removed by `build.sh` and reported by the structure test.
+
+## [0.2.1-alpha] - 2026-12-13
+### Fixed ( Deleted Release Source )
 - CI lint failures (shellcheck SC2148, SC2012, SC2015).
 - Live ISO: pacman keyring is now initialized and HTTPS mirrors are enabled, so `archinstall` can verify packages.
 - Live ISO: removed custom mkinitcpio presets; the archiso drop-in is used for both kernels like upstream.
@@ -16,7 +22,7 @@
 - Issue and pull request templates; releases of alpha/beta tags are marked as pre-releases.
 
 ## [0.2.0-alpha] - 2026-12-12
-### Added
+### Added ( Deleted Release Source )
 - Branding: emblem, wordmark, ASCII banner, wallpapers, application icons, boot splash images.
 - Red/black terminal theme (Alacritty, XFCE Terminal, zsh prompt, fastfetch).
 - XFCE desktop defaults, LightDM greeter, Whisker menu, GTK red accent.
@@ -35,5 +41,5 @@
 - CI builds two editions in an Arch container and publishes them on tags.
 
 ## [0.1.0-alpha] - 2026-12-09
-### Added
+### Added ( Deleted Release Source )
 - First archiso profile, hardening defaults and `indonux-*` tools.

@@ -29,6 +29,9 @@ for f in "${required[@]}"; do
   [[ -e "$f" ]] || { echo "MISSING: $f" >&2; rc=1; }
 done
 
+# Files removed in 0.2.1: git does not delete them when an archive is copied over a checkout.
+[[ ! -e archiso/airootfs/etc/mkinitcpio.d ]] || { echo "STALE: delete archiso/airootfs/etc/mkinitcpio.d" >&2; rc=1; }
+
 for t in tools/indonux-* build.sh scripts/*.sh tests/*.sh; do
   [[ -x "$t" ]] || { echo "NOT EXECUTABLE: $t" >&2; rc=1; }
 done
