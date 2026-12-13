@@ -10,6 +10,8 @@ Repository: <https://github.com/arraynothere/Indonux-OS>
 
 > **Status: `0.2.2-alpha`.** The source tree is complete, but no ISO has been published yet. See [docs/RELEASE.md](docs/RELEASE.md) for what is done and what remains before a stable release.
 
+> **Btw** If you can't see the logo above, just change your GitHub theme to Dark Mode `(Profile > Appearance > Dark Mode)`, yeah I did that on purpose to make it more interesting :v
+
 ## Highlights
 
 | Area | What Indonux provides |
